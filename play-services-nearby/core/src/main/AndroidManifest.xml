@@ -14,16 +14,20 @@
 
         <service
             android:name="org.microg.gms.nearby.exposurenotification.ScannerService"
-            android:process=":persistent" />
+            android:process=":persistent"
+            android:foregroundServiceType="dataSync" />
         <service
             android:name="org.microg.gms.nearby.exposurenotification.AdvertiserService"
-            android:process=":persistent" />
+            android:process=":persistent"
+            android:foregroundServiceType="dataSync" />
         <service
             android:name="org.microg.gms.nearby.exposurenotification.CleanupService"
-            android:process=":persistent" />
+            android:process=":persistent"
+            android:foregroundServiceType="dataSync" />
         <service
             android:name="org.microg.gms.nearby.exposurenotification.NotifyService"
-            android:process=":persistent" />
+            android:process=":persistent"
+            android:foregroundServiceType="dataSync" />
 
         <service
             android:name="org.microg.gms.nearby.exposurenotification.ExposureNotificationService"

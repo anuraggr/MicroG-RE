@@ -186,6 +186,7 @@
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission
         android:name="android.permission.CHANGE_DEVICE_IDLE_TEMP_WHITELIST"
@@ -349,7 +350,8 @@
 
         <service
             android:name="org.microg.gms.checkin.CheckinService"
-            android:exported="true">
+            android:exported="true"
+            android:foregroundServiceType="dataSync">
             <intent-filter>
                 <action android:name="com.google.android.gms.checkin.BIND_TO_SERVICE" />
                 <action android:name="${basePackageName}.android.gms.checkin.BIND_TO_SERVICE" />
@@ -406,12 +408,14 @@
 
         <service
             android:name="org.microg.gms.gcm.McsService"
-            android:process=":persistent" />
+            android:process=":persistent"
+            android:foregroundServiceType="dataSync" />
 
         <service
             android:name="org.microg.gms.gcm.GcmInGmsService"
             android:exported="false"
-            android:process=":persistent"/>
+            android:process=":persistent"
+            android:foregroundServiceType="dataSync"/>
 
         <receiver
             android:name="org.microg.gms.gcm.GcmRegistrationReceiver"
@@ -1558,7 +1562,8 @@
         <service
             android:name="org.microg.gms.findmydevice.gcm.GcmReceiverService"
             android:exported="false"
-            android:process=":persistent"/>
+            android:process=":persistent"
+            android:foregroundServiceType="dataSync"/>
 
         <receiver
             android:name="org.microg.gms.findmydevice.gcm.GcmReceiver"
@@ -1572,7 +1577,8 @@
         <service
             android:name="org.microg.gms.auth.gcm.GcmReceiverService"
             android:exported="false"
-            android:process=":persistent"/>
+            android:process=":persistent"
+            android:foregroundServiceType="dataSync"/>
 
         <receiver
             android:name="org.microg.gms.auth.gcm.GcmReceiver"
